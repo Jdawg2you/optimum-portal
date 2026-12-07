@@ -1252,7 +1252,7 @@ function go(view){
 
 /* ---------- AUTH ---------- */
 function doLogin(){
-  /* every login starts the focus buttons back at New Agent + Life */
+  /* every login starts the focus buttons back at New Agent + Life + Health */
   try{sessionStorage.removeItem('m5focus_events');sessionStorage.removeItem('m5focus_dash');}catch(e){}
   var first=(document.getElementById('li-first').value||'').trim();
   var last=(document.getElementById('li-last').value||'').trim();
@@ -1985,7 +1985,7 @@ function m5CallVis(c,now){
    that visit (sessionStorage), so the next login is back to the standard. */
 var M5_FOCI={new:'New Agent',life:'Life Focused',health:'Health Focused',accel:'Accelerate Your Growth'};
 var M5_FOCI_SHORT={new:'New Agent',life:'Life',health:'Health',accel:'Accelerate'};
-var M5_FOCUS_DEF={events:['new','life'],dash:['new','life']};
+var M5_FOCUS_DEF={events:['new','life','health'],dash:['new','life','health']};
 var M5_FOCUS_ROW={events:'.m5-callrow',dash:'.m5-call'};
 function m5FocusOf(c){var tr=c.tr||(c.tag==='LIFE'?['life']:c.tag==='HEALTH'?['health']:[]);
   return (c.st||[]).map(function(x){return 'st:'+x;}).concat(tr.map(function(x){return 'tr:'+x;}));}
@@ -2160,7 +2160,7 @@ function m5Health(){
       '<a href="https://HealthFirstVBO.com" target="_blank" rel="noopener"><img class="m5-flyer" src="assets/img/firstvbo-flyer.jpg" alt="HealthFirst Wednesday Training flyer"></a></div>'+
     '<div class="m5-hcard"><div class="m5-hcard-h"><span class="m5-hico" data-ico="cap"></span>Health First University</div>'+
       '<p class="m5-hblurb">Once you\'ve decided to start working in the private health-care sales arena, take this training to get up to speed.</p>'+
-      '<div class="m5-btnrow"><a class="m5-lnk go m5-biglnk" href="https://kyle-lichlyter-s-school.teachable.com/p/healthfirst-selling-system-purchased?purchased=6485740&purchased_list_price=0&final_price=0&currency=USD&payment_method=stripe&user_id=129165698&purchased_at=1781114002&is_recurring=false&sale_id=195393200&tax_charge=0&csidebar=true&purchased_course_id=2884336" target="_blank" rel="noopener"><span class="m5-bico" data-ico="cap"></span> Start Health First University</a></div></div>'+
+      '<div class="m5-btnrow"><a class="m5-lnk go m5-biglnk" href="https://kyle-lichlyter-s-school.teachable.com/p/healthfirst-selling-system-purchased" target="_blank" rel="noopener"><span class="m5-bico" data-ico="cap"></span> Start Health First University</a></div></div>'+
     '<div class="m5-hcard"><div class="m5-hcard-h"><span class="m5-hico" data-ico="shieldc"></span>Get contracted for health</div>'+
       '<ul class="m5-hbullets">'+
         '<li>Before you start, make sure you\'ve attended the <b>Learn about Health</b> meeting at the top of this page at least once, and that you understand the steps outlined in that training on how to get started with health. We\'ll help you every step of the way — we just want you informed walking into this exciting part of your business.</li>'+
@@ -6831,7 +6831,9 @@ function m5GlMigrate(){
 
 /* ---------- money ----------
    Grouped by when it leaves their pocket. In split-licence states the quoted total
-   is the Life licence only, because Life only is what we ask them to book first. */
+   covers BOTH lines: everyone books Life and Accident & Health (Jesse, 7 Dec 2026).
+   The second exam is $0 where one fee covers two exams in a session, otherwise
+   assumed equal to the first and marked "about". */
 function m5GlCost(s){
   var items=[], approx=false;
   items.push({when:'today',label:'Pre-licensing course (Xcel)',amt:0,
@@ -6840,7 +6842,10 @@ function m5GlCost(s){
     show:'<span class="m5-glstrike">$199</span><span class="m5-glcov">$0</span>'});
   var ef=/\+/.test(s.exam.f||'')?m5GlAmts(s.exam.f).reduce(function(a,b){return a+b;},0):m5GlMax(s.exam.f);
   var perLine=/per line|cannot be combined/i.test(s.exam.f||'');
-  var addOn=(!s.combo && ef!=null)?ef:null;
+  var split=!s.combo, oneSitting=/two exam|two examinations|multiple|combined/i.test(s.exam.f||'');
+  var second=(split && ef!=null)?(oneSitting?0:ef):null;
+  if(split) approx=true;
+  var addOn=null;
   if(m5GlAmts(s.exam.f).length>1 && !perLine) approx=true;
   var eWhen=(s.gate==='none'||s.gate==='sit_cert')?'today':'later';
   var eNote=eWhen==='today'
@@ -6849,9 +6854,10 @@ function m5GlCost(s){
         ? 'Not yet &mdash; you pay this when your course is done and '+m5GlEsc(s.st)+' lets you book'
         : 'Not yet &mdash; you pay this once your application clears and you can book');
   if(ef!=null){
-    items.push({when:eWhen,label:'State exam fee'+(addOn!=null?' &mdash; Life':''),amt:ef,
-      det:eNote+'<br>'+m5GlEsc(s.exam.f||'')+(addOn!=null?'<br><b>Accident &amp; Health is a separate exam</b> &mdash; about '+m5GlMoney(addOn)+' more, whenever you decide to add it':''),
-      show:m5GlMoney(ef)});
+    items.push({when:eWhen,label:'State exam fee'+(split?'s &mdash; Life + Accident &amp; Health':''),amt:ef+(second||0),
+      det:eNote+'<br>'+m5GlEsc(s.exam.f||'')+(split?(oneSitting?'<br><b>Take both exams in the same session</b> and this one fee covers them.'
+        :'<br><b>Two exams, two fees</b> &mdash; about '+m5GlMoney(ef)+' each.'):''),
+      show:m5GlMoney(ef+(second||0))});
   } else { approx=true; items.push({when:eWhen,label:'State exam fee',amt:0,det:eNote,show:'not stated'}); }
   var fpFee=null;
   if(m5GlNeedFp(s)){
@@ -6866,6 +6872,7 @@ function m5GlCost(s){
   var aNote=aWhen==='today'
     ? 'Paid now &mdash; in '+m5GlEsc(s.st)+' the application comes first, before you can book an exam'
     : 'Paid at the very end, after you pass &mdash; weeks from now';
+  if(af!=null && split && /per line/i.test(s.app.fee||'')) af=af*2;
   if(af!=null){
     var extra=/plus|additional|per line|processing/i.test(s.app.fee||''); if(extra) approx=true;
     items.push({when:aWhen,label:'Licence application',amt:af,
@@ -6916,9 +6923,9 @@ function m5GlSetState(ab){
 function m5GlLicBlock(s){
   if(s.combo) return '<div class="m5-gllic"><div class="l">In '+m5GlEsc(s.st)+', take this licence</div><div class="n">'+m5GlEsc(s.combo)+
     '</div><div class="s">One exam, one licence &mdash; do not book "Life only." Life and health together is what you will actually sell.</div></div>';
-  return '<div class="m5-gllic"><div class="l">In '+m5GlEsc(s.st)+', take this licence</div><div class="n">Life</div>'+
-    '<div class="s"><b>Start with Life.</b> '+m5GlEsc(s.st)+' licenses Life and Accident &amp; Health separately &mdash; two exams, two fees &mdash; '+
-    'so get your Life licence first and start writing. We would like you to hold both eventually, and adding Accident &amp; Health later is a second exam whenever you are ready.</div></div>';
+  return '<div class="m5-gllic"><div class="l">In '+m5GlEsc(s.st)+', take this licence</div><div class="n">Life + Accident &amp; Health</div>'+
+    '<div class="s"><b>Take both.</b> '+m5GlEsc(s.st)+' licenses Life and Accident &amp; Health separately, so it is two exams. '+
+    'Book them together, in the same session if you can, so you can sell health and life from day one. Do not book "Life only."</div></div>';
 }
 var M5_GL_REASON={money:'the fee is not in the budget this week',schedule:'you still need to check your work schedule',course:'you would rather see the course first'};
 var M5_GL_REASON_COPY={
@@ -7307,7 +7314,7 @@ function m5GlRender(el){
   if(dt){
     var dd=m5GlDays(dt);
     h.push('<div class="m5-glcount"><div class="d">'+(dd>1?dd+' days':(dd===1?'Tomorrow':(dd===0?'Today':'Exam day has passed')))+'</div>'+
-      '<div class="w">Your '+(s.combo?m5GlEsc(s.combo):'Life')+' exam &mdash; '+m5GlLong(dt)+'</div>'+
+      '<div class="w">Your '+(s.combo?m5GlEsc(s.combo):'Life + Accident &amp; Health')+' exam &mdash; '+m5GlLong(dt)+'</div>'+
       '<div class="s">'+(dd<0?'How did it go? Tick "Pass Your Exam" below, or clear the date and book the next one.'
                              :'Everything below is just getting you ready for that morning.')+'</div></div>');
   }
