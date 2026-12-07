@@ -6842,7 +6842,7 @@ function m5GlCost(s){
     show:'<span class="m5-glstrike">$199</span><span class="m5-glcov">$0</span>'});
   var ef=/\+/.test(s.exam.f||'')?m5GlAmts(s.exam.f).reduce(function(a,b){return a+b;},0):m5GlMax(s.exam.f);
   var perLine=/per line|cannot be combined/i.test(s.exam.f||'');
-  var split=!s.combo, oneSitting=/two exam|two examinations|multiple/i.test(s.exam.f||'')||(/combined/i.test(s.exam.f||'')&&!/cannot be combined/i.test(s.exam.f||''));
+  var split=!s.combo, oneSitting=/two exam|two examinations|multiple/i.test(s.exam.f||'')||/\$\d+\s*combined/i.test(s.exam.f||'');
   var second=(split && ef!=null)?(oneSitting?0:ef):null;
   if(split) approx=true;
   var addOn=null;
