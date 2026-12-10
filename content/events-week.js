@@ -1,8 +1,8 @@
 {
  0:[],
  1:[HUDDLE,
-    {n:'FFL Base Shop Builders Call',t:'12:00 PM ET',link:'http://fflbuilderscall.com/',s:720,tag:'BIZ',st:['accel'],
-     d:'Base shop owners on building and leading an agency.',dm:'Agency building'},
+    {n:'The National Call',t:'3:00 PM ET',link:'https://familyfirstlife.com/live',s:900,tag:'BIZ',st:['new','accel'],
+     d:'The all-company call \u2014 updates, sales training, recruiting tips and more.',dm:'All-company call'},
     {n:'HealthFirst Monday Team Call',t:'3:00 PM ET',link:'https://HealthFirstVBO.com',s:900,tag:'HEALTH',st:['new'],
      d:'Health team call \u2014 updates, carrier news and coaching.',dm:'Health team call'},
     {n:'Weekly Team Sales Call',t:'6:00 PM ET',link:'https://zoom.fflall.com',s:1080,tag:'LIFE',st:['new'],
