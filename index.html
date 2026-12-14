@@ -5991,11 +5991,6 @@ try{
         h+='<div class="m5-daycard'+(d===today?' today':'')+'"><div class="m5-daycard-h">'+DAYNAMES[d]+(d===today?'<span class="m5-todaypill">Today</span>':'')+'</div>'+body+'</div>';
       });
       h+='</div>';
-      // 5) SCHEDULE SNAPSHOT
-      if(typeof imgData==='function'&&imgData('schedule')){
-        h+='<div class="m5-callsec-h" style="padding-left:2px;margin-top:6px">Weekly schedule — save it &amp; keep it handy</div>';
-        h+='<div class="listcard" style="text-align:center"><img src="'+imgData('schedule')+'" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);display:block" alt="Optimum Weekly Training Schedule"><div style="margin-top:10px"><button class="openbtn" onclick="dlImg(\'schedule\',\'optimum-weekly-training-schedule.jpg\')">⬇ Download the schedule</button></div></div>';
-      }
       // 6) RECORDINGS
       h+='<div class="m5-callsec" style="margin-top:18px"><div class="m5-callsec-h">Call Recordings &amp; Repository</div>'+m5RowList(m5PairRows(REC))+'</div>';
       // 7) FLYER WALL — every recurring call as a share-ready graphic
