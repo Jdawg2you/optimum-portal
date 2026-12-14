@@ -5,8 +5,6 @@
      d:'The all-company call \u2014 updates, sales training, recruiting tips and more.',dm:'All-company call'},
     {n:'HealthFirst Monday Team Call',t:'3:00 PM ET',link:'https://HealthFirstVBO.com',s:900,tag:'HEALTH',st:['new'],
      d:'Health team call \u2014 updates, carrier news and coaching.',dm:'Health team call'},
-    {n:'Weekly Team Sales Call',t:'6:00 PM ET',link:'https://zoom.fflall.com',s:1080,tag:'LIFE',st:['new'],
-     d:'The team sales call \u2014 what is working in the field right now.',dm:'What\u2019s working now'},
     {n:'HealthFirst FEX Training w/ Big Mike',t:'7:00 PM ET',link:'https://HealthFirstVBO.com',s:1140,tag:'LIFE',st:['new'],
      d:'Final expense training on the HealthFirst side with Big Mike.',dm:'FEX training'}],
  2:[HUDDLE,

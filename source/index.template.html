@@ -4110,14 +4110,13 @@ try{
        ranking only means anything while most calls are unmarked. */
     window.M5_CALL_PRIORITY = window.M5_CALL_PRIORITY || {
       'Millionaire Maker w/ Shawn Meaike': 1,
-      'Weekly Team Sales Call':            2,
-      'The National Call':                 3,
-      'Simple Retirement Solutions Call':  4
+      'The National Call':                 2,
+      'Simple Retirement Solutions Call':  3
     };
     window.m5PriStar = window.m5PriStar || function(name){
       var p = window.M5_CALL_PRIORITY[name];
       if(!p) return '';
-      var lbl = 'Priority ' + p + ' of 4 \u2014 if you can only make a few calls, make this one';
+      var lbl = 'Priority ' + p + ' of 3 \u2014 if you can only make a few calls, make this one';
       return '<span class="m5-pristar" title="'+lbl+'" aria-label="'+lbl+'" role="img">'+
         '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9l3.1 6.3 6.9 1-5 4.9 '+
         '1.2 6.9L12 17.7 5.8 21l1.2-6.9-5-4.9 6.9-1z"/></svg><b>'+p+'</b></span>';
