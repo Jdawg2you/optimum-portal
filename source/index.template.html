@@ -1023,7 +1023,7 @@
     note(o); };
 
   function pad(n){ return (n<10?'0':'')+n; }
-  function nm(){ var n=String(((window.store&&store.data)||{}).first||'').trim().split(/\s+/)[0]; return n?', '+n:''; }
+  function nm(){ var n=String(((typeof store!=='undefined'&&store.data)||{}).first||'').trim().split(/\s+/)[0]; return n?', '+n:''; }
   function get(k){ try{ return localStorage.getItem('m5_cel_'+k); }catch(e){ return '1'; } }
   function set(k){ try{ localStorage.setItem('m5_cel_'+k,'1'); }catch(e){} }
   function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
@@ -1065,7 +1065,7 @@
     if(!m5XmasOn()) return '';
     var y=now().getFullYear();
     try{ if(sessionStorage.getItem('m5xm_hide_'+y)==='1') return ''; }catch(e){}
-    var first=String(((window.store&&store.data)||{}).first||'').trim().replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+    var first=String(((typeof store!=='undefined'&&store.data)||{}).first||'').trim().replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
     return '<div class="m5-xm" role="note"><span class="xm-bow" aria-hidden="true"></span>'+
       '<div class="m5-xm-k">Merry Christmas from Optimum</div>'+
       '<div class="m5-xm-t">Merry Christmas'+(first?', '+first:'')+'! 🎄</div>'+
