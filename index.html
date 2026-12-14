@@ -932,6 +932,156 @@
 })();
 </script>
 
+<!-- CHRISTMAS + LITTLE CELEBRATIONS (Jesse, 13 Dec 2026)
+     Copied from MyPopPro (repo mypoppro, branch connected, b0ab70b: tool/celebrate.js and the end of
+     tool/v2-shell.css) so both tools look and behave the same. Nothing is sent anywhere; each moment
+     is remembered per browser (m5_cel_*).
+       December 1-30: the Christmas look. A ribbon across the top, holly on OPTIMUM, the sign-in cards
+         ribboned with a bow, and a ribboned "Merry Christmas" banner on the dashboard.
+       December 20-27: snowfall + "Merry Christmas", once.
+       December 31: a countdown pill + fireworks "Happy New Year's Eve", once.
+       January 1-7: fireworks + "Happy New Year", once.
+       Birthday (from the agency birthdays list, which only knows yesterday/today/tomorrow):
+         tomorrow: a small "birthday week" note; the day: confetti; the day after, if missed: belated.
+     Moments only show once the agent is signed in and can see the tab. Big notes stay until closed.
+     Test: ?xmas=on / ?xmas=off forces the look; window.m5CelNow='2026-12-24T10:00' fakes the date. -->
+<style>
+  body.m5-xmas #login::before,body.m5-xmas .topbar::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(#e9b84a 0 1px,#c62f34 1px 6px,#e9b84a 6px);pointer-events:none;z-index:3}
+  body.m5-xmas #login::before{position:fixed}
+  body.m5-xmas .m5-bh-name{position:relative;display:inline-block}
+  body.m5-xmas .m5-bh-name::after{content:'';position:absolute;right:-30px;top:-19px;width:44px;height:32px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2072%2052%22%3E%3Cg%20transform%3D%22translate%2836%2030%29%20rotate%28200%29%22%3E%3Cpath%20d%3D%22M0.0%20-0.0%20L3.8%20-3.2%20L7.5%20-8.3%20L11.2%20-6.4%20L15.0%20-11.0%20L18.8%20-6.4%20L22.5%20-8.3%20L26.2%20-3.2%20L30.0%20-0.0%20L33.0%200.0%20L30.0%200.0%20L26.2%203.2%20L22.5%208.3%20L18.8%206.4%20L15.0%2011.0%20L11.2%206.4%20L7.5%208.3%20L3.8%203.2%20L0.0%200.0Z%22%20fill%3D%22%233c9c5c%22%20stroke%3D%22%2317472a%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M2%200%20L30%200%22%20stroke%3D%22%2317472a%22%20stroke-width%3D%221.1%22%20opacity%3D%22.75%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2836%2030%29%20rotate%28-25%29%22%3E%3Cpath%20d%3D%22M0.0%20-0.0%20L3.8%20-3.2%20L7.5%20-8.3%20L11.2%20-6.4%20L15.0%20-11.0%20L18.8%20-6.4%20L22.5%20-8.3%20L26.2%20-3.2%20L30.0%20-0.0%20L33.0%200.0%20L30.0%200.0%20L26.2%203.2%20L22.5%208.3%20L18.8%206.4%20L15.0%2011.0%20L11.2%206.4%20L7.5%208.3%20L3.8%203.2%20L0.0%200.0Z%22%20fill%3D%22%234cb36d%22%20stroke%3D%22%2317472a%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M2%200%20L30%200%22%20stroke%3D%22%2317472a%22%20stroke-width%3D%221.1%22%20opacity%3D%22.75%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2836%2030%29%20rotate%2875%29%22%3E%3Cpath%20d%3D%22M0.0%20-0.0%20L3.8%20-3.2%20L7.5%20-8.3%20L11.2%20-6.4%20L15.0%20-11.0%20L18.8%20-6.4%20L22.5%20-8.3%20L26.2%20-3.2%20L30.0%20-0.0%20L33.0%200.0%20L30.0%200.0%20L26.2%203.2%20L22.5%208.3%20L18.8%206.4%20L15.0%2011.0%20L11.2%206.4%20L7.5%208.3%20L3.8%203.2%20L0.0%200.0Z%22%20fill%3D%22%23338a50%22%20stroke%3D%22%2317472a%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M2%200%20L30%200%22%20stroke%3D%22%2317472a%22%20stroke-width%3D%221.1%22%20opacity%3D%22.75%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2227%22%20r%3D%225.2%22%20fill%3D%22%23d6363b%22%20stroke%3D%22%238f1f24%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2226%22%20r%3D%225.2%22%20fill%3D%22%23c62f34%22%20stroke%3D%22%238f1f24%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2233%22%20r%3D%225.2%22%20fill%3D%22%23e04a4e%22%20stroke%3D%22%238f1f24%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2231.6%22%20cy%3D%2225.4%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2239.6%22%20cy%3D%2224.4%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2235.6%22%20cy%3D%2231.4%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.75%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(12deg);pointer-events:none}
+  body.m5-xmas #login .login-card,body.m5-xmas #login .login-guest{position:relative}
+  body.m5-xmas #login .login-card::before,body.m5-xmas #login .login-guest::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;border-radius:18px 18px 0 0;background:linear-gradient(#9e2328,#d6363b 30%,#e04a4e 50%,#d6363b 70%,#9e2328);box-shadow:0 0 0 1px #e9b84a55;pointer-events:none}
+  .xm-bow{display:none}
+  body.m5-xmas .xm-bow{display:block;position:absolute;width:96px;height:62px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2080%2052%22%3E%3Cpath%20d%3D%22M40%2024C30%206%208%202%206%2014s22%2014%2034%2010z%22%20fill%3D%22%23d6363b%22%20stroke%3D%22%239e2328%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M40%2024C50%206%2072%202%2074%2014S52%2028%2040%2024z%22%20fill%3D%22%23d6363b%22%20stroke%3D%22%239e2328%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M36%2028%2024%2050l9-3%205%205%202-24zM44%2028l12%2022-9-3-5%205-2-24z%22%20fill%3D%22%23c62f34%22%20stroke%3D%22%239e2328%22%20stroke-width%3D%221.5%22/%3E%3Crect%20x%3D%2233%22%20y%3D%2217%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23e04a4e%22%20stroke%3D%22%239e2328%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M14%2012c6-3%2014%200%2020%208%22%20stroke%3D%22%23f08a8d%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20opacity%3D%22.7%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:2}
+  body.m5-xmas #login .xm-bow{top:-16px;left:50%;transform:translateX(-50%)}
+  .m5-xm-hello{display:none}
+  body.m5-xmas .m5-xm-hello{display:inline-block;margin:0 auto 8px;padding:4px 12px;border-radius:999px;background:#fbe9ea;color:#9e2328;font-weight:800;font-size:12.5px}
+  /* the dashboard banner, wrapped like MyPopPro's Home banner */
+  .m5-xm{position:relative;overflow:hidden;margin:0 0 14px;padding:16px 190px 48px 20px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#10233e,#1b3a6b);border:1px solid #e9b84a}
+  .m5-xm::before{content:'';position:absolute;top:0;bottom:0;right:110px;width:30px;background:linear-gradient(90deg,#9e2328,#d6363b 30%,#e04a4e 50%,#d6363b 70%,#9e2328);box-shadow:0 0 0 1px #e9b84a55;pointer-events:none}
+  .m5-xm::after{content:'';position:absolute;left:0;right:0;bottom:14px;height:22px;background:linear-gradient(#9e2328,#d6363b 30%,#e04a4e 50%,#d6363b 70%,#9e2328);box-shadow:0 0 0 1px #e9b84a55;pointer-events:none}
+  .m5-xm .xm-bow{right:77px;bottom:-4px;width:96px;height:62px}
+  .m5-xm-k{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#e9b84a}
+  .m5-xm-t{font:500 22px Georgia,serif;margin:2px 0}
+  .m5-xm-s{font-size:13.5px;color:#d5dfe8}
+  .m5-xm-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#b9cad7;font-size:20px;cursor:pointer;z-index:3}
+  @media(max-width:700px){.m5-xm{padding-right:44px}.m5-xm::before{display:none}.m5-xm .xm-bow{right:14px}.m5-xm-t{font-size:19px}}
+  /* MyPopPro's moments: canvas, note, countdown */
+  .cel-cv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
+  .cel-note{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;max-width:min(560px,calc(100vw - 32px));padding:14px 44px 14px 18px;background:#10233e;color:#fff;border:2px solid #e9b84a;border-radius:14px;box-shadow:0 14px 40px rgba(16,35,62,.35);animation:celIn .45s cubic-bezier(.2,1.4,.4,1);transition:opacity .5s,transform .5s}
+  .cel-note.out{opacity:0;transform:translate(-50%,-14px)}
+  .cel-note .cel-e{font-size:34px;line-height:1}.cel-note b{display:block;font:500 22px Georgia,serif}.cel-note .cel-s{font-size:14px;color:#d5dfe8}
+  .cel-note.big{padding:18px 48px 18px 22px}.cel-note.big .cel-e{font-size:42px}
+  .cel-note .cel-ok{display:inline-block;margin-top:10px;padding:7px 16px;border-radius:999px;border:none;background:#e9b84a;color:#10233e;font:700 13.5px Arial,sans-serif;cursor:pointer}
+  .cel-note .cel-x{position:absolute;top:8px;right:10px;background:none;border:none;color:#b9cad7;font-size:20px;cursor:pointer}
+  @keyframes celIn{from{opacity:0;transform:translate(-50%,-20px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  .cel-count{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:70;padding:7px 16px;border-radius:999px;background:#10233e;color:#f5d27a;border:1.5px solid #e9b84a;font:700 13.5px Arial,sans-serif;box-shadow:0 6px 18px #10233e33;white-space:nowrap}
+  @media(max-width:1100px){.cel-count{top:auto;bottom:18px}}
+  @media print{.cel-cv,.cel-note,.cel-count,.m5-xm,.xm-bow{display:none!important}}
+</style>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function now(){ return window.m5CelNow?new Date(window.m5CelNow):new Date(); }   /* m5CelNow: tests only */
+  function forced(){ try{ return new URLSearchParams(location.search).get('xmas'); }catch(e){ return null; } }
+  function xmasOn(t){ var f=forced(); if(f==='on') return true; if(f==='off') return false; return t.getMonth()===11&&t.getDate()<=30; }
+  window.m5XmasOn=function(){ return xmasOn(now()); };
+  function canvas(){ var c=document.createElement('canvas'); c.className='cel-cv'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
+    var x=c.getContext('2d'), o={c:c,x:x}, dpr=window.devicePixelRatio||1;
+    o.size=function(){ o.W=innerWidth; o.H=innerHeight; c.width=o.W*dpr; c.height=o.H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }; o.size(); addEventListener('resize',o.size);
+    o.done=function(){ removeEventListener('resize',o.size); c.remove(); }; return o; }
+  function confetti(colors,ms,n){ if(reduce) return; var C=canvas(), x=C.x, P=[], t0=performance.now();
+    for(var i=0;i<(n||170);i++) P.push({x:C.W/2+(Math.random()-.5)*C.W*.3, y:C.H*.35, vx:(Math.random()-.5)*14, vy:-Math.random()*13-4, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3, w:6+Math.random()*6, h:8+Math.random()*8, c:colors[i%colors.length]});
+    (function f(t){ var k=(t-t0)/ms; x.clearRect(0,0,C.W,C.H);
+      P.forEach(function(p){ p.vy+=.32; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; x.save(); x.globalAlpha=Math.max(0,1-k*k); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2))+2); x.restore(); });
+      if(k<1) requestAnimationFrame(f); else C.done(); })(t0); }
+  function snow(ms){ if(reduce) return; var C=canvas(), x=C.x, P=[], t0=performance.now();
+    function flake(top){ return {x:Math.random()*C.W, y:top?-10-Math.random()*C.H*.3:Math.random()*-C.H, r:1.6+Math.random()*3.4, vy:.7+Math.random()*1.5, ph:Math.random()*6.28, sw:.4+Math.random()*1.1}; }
+    for(var i=0;i<160;i++) P.push(flake(false));
+    (function f(t){ var e=t-t0, k=e/ms; x.clearRect(0,0,C.W,C.H); var live=0;
+      P.forEach(function(p){ p.y+=p.vy; p.ph+=.02; p.x+=Math.sin(p.ph)*p.sw; if(p.y>C.H+10){ if(k<.75) Object.assign(p,flake(true)); else return; } if(p.y<=C.H+10) live++;
+        x.beginPath(); x.arc(p.x,p.y,p.r,0,6.283); x.fillStyle='rgba(255,255,255,.95)'; x.strokeStyle='rgba(110,140,175,.55)'; x.lineWidth=1; x.fill(); x.stroke(); });
+      if(k<1||live) requestAnimationFrame(f); else C.done(); })(t0); }
+  function fireworks(ms){ if(reduce) return; var C=canvas(), x=C.x, P=[], t0=performance.now(), next=0, cols=['#e9b84a','#f5d27a','#e46f5a','#7aa6d8','#ffffff','#5fbf8f'];
+    function burst(){ var cx=C.W*(.15+Math.random()*.7), cy=C.H*(.12+Math.random()*.38), c=cols[Math.floor(Math.random()*cols.length)], n=95;
+      for(var i=0;i<n;i++){ var a=i/n*6.283, s=2+Math.random()*4.5; P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:c}); } }
+    (function f(t){ var e=t-t0; x.clearRect(0,0,C.W,C.H); if(e<ms-1500&&e>=next){ burst(); next=e+450+Math.random()*500; }
+      P=P.filter(function(p){ p.vy+=.06; p.vx*=.985; p.vy*=.985; p.x+=p.vx; p.y+=p.vy; p.l-=.010; if(p.l<=0) return false;
+        x.globalAlpha=p.l; x.fillStyle=p.c; x.beginPath(); x.arc(p.x,p.y,2.8,0,6.283); x.fill(); return true; }); x.globalAlpha=1;
+      if(e<ms||P.length) requestAnimationFrame(f); else C.done(); })(t0); }
+  function note(o){ var old=document.getElementById('celNote'); if(old) old.remove();
+    var d=document.createElement('div'); d.id='celNote'; d.className='cel-note'+(o.big?' big':''); d.setAttribute('role','status');
+    d.innerHTML='<span class="cel-e" aria-hidden="true">'+o.emoji+'</span><div><b class="cel-t"></b><span class="cel-s"></span>'+(o.big?'<button type="button" class="cel-ok">Thanks!</button>':'')+'</div><button type="button" class="cel-x" aria-label="Close">×</button>';
+    d.querySelector('.cel-t').textContent=o.title; d.querySelector('.cel-s').textContent=o.sub;
+    var shown=Date.now(), close=function(){ if(o.onSeen&&Date.now()-shown>2500) o.onSeen(); d.remove(); };
+    d.querySelector('.cel-x').onclick=close; var ok=d.querySelector('.cel-ok'); if(ok) ok.onclick=function(){ if(o.onSeen) o.onSeen(); d.remove(); }; document.body.appendChild(d);
+    if(o.big){ setTimeout(function(){ if(d.parentNode&&o.onSeen) o.onSeen(); },5000); }
+    else setTimeout(function(){ if(d.parentNode) d.classList.add('out'); setTimeout(function(){ d.remove(); },600); },9000); }
+  window.m5Celebrate=function(o){ var fx=o.fx||'confetti';
+    if(fx==='confetti') confetti(o.colors||['#e9b84a','#10233e','#2f7d5b','#e46f5a','#7aa6d8'],o.ms||4200,o.n); else if(fx==='snow') snow(o.ms||14000); else if(fx==='fireworks') fireworks(o.ms||9000);
+    note(o); };
+
+  function pad(n){ return (n<10?'0':'')+n; }
+  function nm(){ var n=String(((window.store&&store.data)||{}).first||'').trim().split(/\s+/)[0]; return n?', '+n:''; }
+  function get(k){ try{ return localStorage.getItem('m5_cel_'+k); }catch(e){ return '1'; } }
+  function set(k){ try{ localStorage.setItem('m5_cel_'+k,'1'); }catch(e){} }
+  function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function dayDiff(a,b){ return Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5); }
+  /* the agent's own birthday, from the agency birthdays list (MM-DD, never the year) */
+  function myMD(){ var L=(window.m5Bd&&m5Bd.list)||[]; for(var i=0;i<L.length;i++){ if(L[i].me&&/^\d\d-\d\d$/.test(L[i].md||'')) return L[i].md; } return ''; }
+  function bdayIn(md,y){ var m=+md.slice(0,2), d=+md.slice(3), leap=y%4===0&&(y%100!==0||y%400===0); if(m===2&&d===29&&!leap) d=28; return new Date(y,m-1,d); }
+  function birthday(t){ var md=myMD(); if(!md) return false; var y=t.getFullYear(), B=[bdayIn(md,y),bdayIn(md,y-1),bdayIn(md,y+1)];
+    for(var i=0;i<B.length;i++){ var b=B[i], dd=dayDiff(t,b), by=b.getFullYear();
+      if(dd===0&&!get('bday_'+by)){ m5Celebrate({big:1,emoji:'🎂',title:'Happy birthday'+nm()+'!',sub:'From all of us at Optimum. Go easy on yourself today.',onSeen:function(){ set('bday_'+by); }}); return true; }
+      if(dd>=1&&dd<=3&&!get('bday_'+by)){ m5Celebrate({big:1,n:90,emoji:'🎂',title:'Happy belated birthday'+nm()+'!',sub:'Sorry we missed it. We hope it was a great one.',onSeen:function(){ set('bday_'+by); }}); return true; }
+      if(dd>=-4&&dd<=-1&&!get('bweek_'+ymd(t))){ set('bweek_'+ymd(t)); var left=-dd;
+        m5Celebrate({fx:'none',emoji:'🎉',title:'It’s your birthday week'+nm()+'!',sub:left===1?'Your birthday is tomorrow.':left+' days to go.'}); return true; } }
+    return false; }
+  function holiday(t){ var m=t.getMonth(), d=t.getDate(), y=t.getFullYear();
+    if(m===11&&d>=20&&d<=27&&!get('xmas_'+y)){ m5Celebrate({big:1,fx:'snow',emoji:'🎄',title:'Merry Christmas'+nm()+'!',sub:'Thank you for taking such good care of your families this year.',onSeen:function(){ set('xmas_'+y); }}); return true; }
+    if(m===11&&d===31&&!get('nye_'+y)){ m5Celebrate({big:1,fx:'fireworks',emoji:'🥂',title:'Happy New Year’s Eve'+nm()+'!',sub:'Here’s to a big '+(y+1)+'.',onSeen:function(){ set('nye_'+y); }}); return true; }
+    if(m===0&&d<=7&&!get('ny_'+y)){ m5Celebrate({big:1,fx:'fireworks',emoji:'🎆',title:'Happy New Year'+nm()+'!',sub:'A fresh start. Here’s to your best year yet.',onSeen:function(){ set('ny_'+y); }}); return true; } }
+
+  function signedIn(){ var l=document.getElementById('login'); return !l||l.classList.contains('hidden'); }
+  /* the season's look, painted every check (cheap) */
+  function season(t){ var b=document.body, on=xmasOn(t); b.classList.toggle('m5-xmas',on);
+    if(on){ var card=document.querySelector('#login .login-card'), guest=document.querySelector('#login .login-guest');
+      [card,guest].forEach(function(el){ if(el&&!el.querySelector('.xm-bow')){ var s=document.createElement('span'); s.className='xm-bow'; s.setAttribute('aria-hidden','true'); el.appendChild(s); } });
+      if(card&&!card.querySelector('.m5-xm-hello')){ var k=card.querySelector('.lc-kick'); if(k) k.insertAdjacentHTML('beforebegin','<div class="m5-xm-hello">🎄 Merry Christmas from Optimum</div>'); } }
+    var nye=t.getMonth()===11&&t.getDate()===31&&signedIn(), cd=document.getElementById('celCount');
+    if(nye){ if(!cd){ cd=document.createElement('div'); cd.id='celCount'; cd.className='cel-count'; b.appendChild(cd); }
+      var mid=new Date(t.getFullYear()+1,0,1), mins=Math.max(0,Math.ceil((mid-t)/6e4)), hrs=Math.floor(mins/60);
+      var txt='🎆 '+(hrs?hrs+' hour'+(hrs===1?'':'s')+(mins%60?' '+(mins%60)+' min':''):mins+' minute'+(mins===1?'':'s'))+' to '+(t.getFullYear()+1); if(cd.textContent!==txt) cd.textContent=txt; }
+    else if(cd) cd.remove(); }
+  var BUSY=false;
+  window.m5CelCheck=function(){ var t=now(); season(t);
+    if(BUSY||document.getElementById('celNote')) return;
+    if(!signedIn()||document.visibilityState==='hidden') return;   /* not on the sign-in screen, not unseen */
+    BUSY=true; try{ birthday(t)||holiday(t); }finally{ BUSY=false; } };
+
+  /* the dashboard banner, 1-30 December */
+  window.m5XmasBanner=function(){
+    if(!m5XmasOn()) return '';
+    var y=now().getFullYear();
+    try{ if(sessionStorage.getItem('m5xm_hide_'+y)==='1') return ''; }catch(e){}
+    var first=String(((window.store&&store.data)||{}).first||'').trim().replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+    return '<div class="m5-xm" role="note"><span class="xm-bow" aria-hidden="true"></span>'+
+      '<div class="m5-xm-k">Merry Christmas from Optimum</div>'+
+      '<div class="m5-xm-t">Merry Christmas'+(first?', '+first:'')+'! 🎄</div>'+
+      '<div class="m5-xm-s">Thank you for every family you helped protect this year. Enjoy the time with yours.</div>'+
+      '<button type="button" class="m5-xm-x" aria-label="Hide for now" onclick="try{sessionStorage.setItem(\'m5xm_hide_'+y+'\',\'1\')}catch(e){};this.parentNode.remove()">×</button></div>';
+  };
+
+  function later(){ setTimeout(function(){ window.m5CelCheck(); },1800); }
+  season(now());
+  if(document.readyState==='complete') later(); else addEventListener('load',later);
+  ['pointerdown','keydown'].forEach(function(ev){ document.addEventListener(ev,function(){ setTimeout(function(){ window.m5CelCheck(); },300); },true); });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') later(); });
+  setInterval(function(){ season(now()); },60000);
+})();
+</script>
+
 <!-- APP -->
 <div id="app" class="hidden">
   <aside>
@@ -2198,6 +2348,7 @@ function m5Dash(){
   var topWidgets = fsStarted ? ('<div class="m5-tworow">'+m5DashCalls()+m5DashFocus()+'</div>') : '';
   return '<h1 class="page"><span class="m5-hi" data-ico="wave"></span>Welcome, '+ (store.data.first||'there') +'!</h1>'+
     '<p class="sub">You\'re licensed and ready to write business. Watch your welcome, then keep your momentum going.</p>'+
+    (typeof m5XmasBanner==='function'?m5XmasBanner():'')+
     (typeof m5BdBanner==='function'?m5BdBanner():'')+
     (typeof m5NpnBanner==='function'?m5NpnBanner():'')+
     (typeof m5RcRender==='function'?m5RcRender():'')+
