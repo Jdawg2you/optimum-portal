@@ -481,6 +481,8 @@ window.REG_LANG=(function(){
   window.addEventListener('resize',sizeCanvas);
 
   // ---- submit ----
+  var sending=false;
+  window.addEventListener('beforeunload',function(e){ if(sending){ e.preventDefault(); e.returnValue=''; } });
   function submitForm(){
     var err=document.getElementById('err');
     function fail(m){ err.textContent=m; err.style.display='block'; window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); return false; }
@@ -515,11 +517,17 @@ window.REG_LANG=(function(){
         agreed:true, signedAt:stamp, fullname:g('fullname'),
         license:licSmall, signature:sig, ref:ref||'', lang:(window.REG_LANG||'en')
       }};
-      try{
-        fetch(BACKEND, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)});
-      }catch(e){}
-      // give the request a moment to leave the browser, then show success
-      setTimeout(function(){
+      /* Show "done" ONLY once we know the sheet has them. The old version sent the form
+         blind (no-cors) and showed success after 0.9s whatever happened, so a dropped
+         upload looked like a finished sign-up and the agent never reached our records
+         (Glenn Paterson, Dec 2026). Now: read the backend's answer; if it can't be read,
+         ask the live lookup whether this email is on file; only then say done. */
+      var es=(window.REG_LANG==='es');
+      sending=true;
+      btn.textContent=es?'Enviando… no cierres esta página':'Sending… please keep this page open';
+      var settled=false;
+      function showDone(){
+        if(settled) return; settled=true; sending=false;
         var isLic = g('licensed')==='yes';
         var focus=document.getElementById('doneFocus');
         var cta=document.getElementById('doneCta');
@@ -533,7 +541,32 @@ window.REG_LANG=(function(){
         document.getElementById('form').style.display='none';
         document.getElementById('done').style.display='block';
         window.scrollTo({top:0,behavior:'smooth'});
-      }, 900);
+      }
+      function showFail(){
+        if(settled) return; settled=true; sending=false;
+        btn.disabled=false; btn.style.opacity='1';
+        btn.textContent=es?'Intentar de nuevo':'Try again';
+        fail(es?'No pudimos confirmar que tu registro llegó. Revisa tu conexión y presiona "Intentar de nuevo". Si sigue fallando, prueba con datos móviles u otro navegador, o escríbenos a wealthbuildersgroupllc@gmail.com.'
+               :'We could not confirm your registration reached us. Check your connection and press "Try again". If it keeps failing, try mobile data or a different browser, or email wealthbuildersgroupllc@gmail.com.');
+      }
+      // Ask the live records whether this email is now on file.
+      function confirmOnFile(){
+        fetch(BACKEND,{method:'POST',body:JSON.stringify({action:'lookup',email:g('email').toLowerCase(),phone:g('phone')})})
+          .then(function(r){return r.json();})
+          .then(function(j){ if(j && j.ok && j.match && j.match.found===true) showDone(); else showFail(); })
+          .catch(showFail);
+      }
+      var timer=setTimeout(function(){ if(!settled) confirmOnFile(); }, 120000);
+      fetch(BACKEND,{method:'POST',body:JSON.stringify(payload)})
+        .then(function(r){ return r.text(); })
+        .then(function(t){
+          clearTimeout(timer);
+          var j=null; try{ j=JSON.parse(t); }catch(e){}
+          if(j && j.ok===true) showDone();
+          else if(j && j.ok===false) showFail();
+          else confirmOnFile();             // an answer we can't read: check the records instead
+        })
+        .catch(function(){ clearTimeout(timer); confirmOnFile(); });
     });
   }
 
