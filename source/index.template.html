@@ -936,7 +936,7 @@
      Copied from MyPopPro (repo mypoppro, branch connected, b0ab70b: tool/celebrate.js and the end of
      tool/v2-shell.css) so both tools look and behave the same. Nothing is sent anywhere; each moment
      is remembered per browser (m5_cel_*).
-       December 1-30: the Christmas look. A ribbon across the top, holly on OPTIMUM, the sign-in cards
+       December 1-26: the Christmas look (Jesse, 28 Dec: ends after the 26th, same as MyPopPro). A ribbon across the top, holly on OPTIMUM, the sign-in cards
          ribboned with a bow, and a ribboned "Merry Christmas" banner on the dashboard.
        December 20-27: snowfall + "Merry Christmas", once.
        December 31: a countdown pill + fireworks "Happy New Year's Eve", once.
@@ -997,7 +997,7 @@
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function now(){ return window.m5CelNow?new Date(window.m5CelNow):new Date(); }   /* m5CelNow: tests only */
   function forced(){ try{ return new URLSearchParams(location.search).get('xmas'); }catch(e){ return null; } }
-  function xmasOn(t){ var f=forced(); if(f==='on') return true; if(f==='off') return false; return t.getMonth()===11&&t.getDate()<=30; }
+  function xmasOn(t){ var f=forced(); if(f==='on') return true; if(f==='off') return false; return t.getMonth()===11&&t.getDate()<=26; }
   window.m5XmasOn=function(){ return xmasOn(now()); };
   function canvas(){ var c=document.createElement('canvas'); c.className='cel-cv'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
     var x=c.getContext('2d'), o={c:c,x:x}, dpr=window.devicePixelRatio||1;
